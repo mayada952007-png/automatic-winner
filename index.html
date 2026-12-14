@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كويز تطبيقات الإنترنت - كامل</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;display:flex;justify-content:center;padding:15px}
+.card{background:#fff;width:100%;max-width:550px;padding:22px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+h2{color:#7c3aed;text-align:center}
+#progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:12px 0}
+#bar{height:100%;background:#7c3aed;width:0%;transition:.3s}
+button{width:100%;padding:12px;margin:6px 0;border:2px solid #eee;border-radius:10px;background:#fff;font-size:15px;cursor:pointer;text-align:right}
+button:hover{border-color:#7c3aed;background:#f5f3ff}
+#next{background:#7c3aed;color:#fff;border:none;font-weight:bold}
+.score{font-size:48px;color:#7c3aed;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>كويز تطبيقات الإنترنت - كامل 💜</h2>
+<div id="progress"><div id="bar"></div></div>
+<p id="qnum"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<button id="next" onclick="nextQ()">السؤال اللي بعده ➜</button>
+<div id="result" style="display:none;text-align:center"></div>
+</div>
+<script>
+const quiz=[
+{q:"الفرق بين <th> و <td> داخل <tr>؟",o:["<th> لإنشاء صف جديد","<th> لخلية عادية و <td> لعنوان","<th> لخلية عنوان رئيسي و <td> لخلية بيانات عادية","<th> لإضافة حدود"],a:2},
+{q:"أي صياغة صحيحة لإنشاء رابط خارجي؟",o:["<a link='...'>","<link href='...'>","<a href='https://www.google.com'>go</a>","<a src='...'>"],a:2},
+{q:"حقل كلمة المرور بنستخدم فيه؟",o:["type='hidden'","type='secret'","type='text' hidden","type='password'"],a:3},
+{q:"<button> جوه <form> من غير type هيعمل إيه؟",o:["يرسل بيانات النموذج Submit","يمسح الحقول","بيقفل التبويب","مش هيعمل حاجة"],a:0},
+{q:"وظيفة alt في <img>؟",o:["تحديد حجم الصورة","نص بديل عند تعذر التحميل أو لقارئات الشاشة","ربط الصورة بصفحة","إضافة إطار"],a:1},
+{q:"الوظيفة الأساسية لوسم <th>؟",o:["تعريف صف جديد","تعريف خلية كعنوان رئيسي","تغيير لون خلفية الجدول","دمج الخلايا"],a:1},
+{q:"وظيفة <meta charset='UTF-8'> داخل <head>؟",o:["ربط ملف CSS","تحديد عنوان الصفحة","لضمان قراءة وعرض الحروف العربية بشكل صحيح","ضبط التوافق مع الموبايل"],a:2},
+{q:"كيف تحولي صورة إلى رابط؟",o:["إضافة href داخل <img>","استخدام <a> وبداخله <img>","إضافة src داخل <a>","استخدام <link> حول الصورة"],a:1},
+{q:"أي وسم لإنشاء قائمة غير مرتبة؟",o:["<li>","<ol>","<ul>","<list>"],a:2},
+{q:"الوظيفة الرئيسية لوسم <p>؟",o:["إنشاء صورة","إنشاء خط سميك","إنشاء فقرة في الصفحة","إنشاء عنوان"],a:2},
+{q:"كيف تنشئ خلية رأس في جدول HTML؟",o:["<td>","<tr>","<th>","<table>"],a:2},
+{q:"الوظيفة الرئيسية لوسم <title>؟",o:["تغيير لون الصفحة","تحديد عنوان يظهر في شريط المتصفح","إنشاء جدول","إضافة صورة"],a:1},
+{q:"أي وسم لإنشاء فقرة نصية؟",o:["<text paragraph>","<p>","<paragraph>","<text>"],a:1},
+{q:"أي وسم لإنشاء عنوان كبير؟",o:["<H6>","<H1>","<H7>","<H2>"],a:1},
+{q:"الغرض الرئيسي من HTML؟",o:["إضافة التفاعل","تنسيق الصفحات","بناء هيكل صفحات الويب","إدارة قواعد البيانات"],a:2},
+{q:"أي وسم لإنشاء رابط تشعبي؟",o:["<link>","<a>","<href>","<url>"],a:1},
+{q:"الوظيفة الرئيسية لوسم <img>؟",o:["إنشاء قوائم","إدراج صور في الصفحة","تنسيق النصوص","بناء جداول"],a:1},
+{q:"أي وسم لإنشاء عنوان رئيسي في الصفحة؟",o:["<head>","<header>","<h1>","<title>"],a:2},
+{q:"كيف نحدد أن المستند HTML5؟",o:["<!DOCTYPE html>","<html version='5'>","<!DOCTYPE html5>","<html5>"],a:0},
+{q:"الغرض من وسم <meta>؟",o:["تقديم معلومات وصفية عن الصفحة","إنشاء جداول","إنشاء نماذج إدخال","إضافة أنماط CSS"],a:0},
+{q:"أي وسم لإنشاء نموذج إدخال؟",o:["<form>","<input>","<button>","<output>"],a:0},
+{q:"أي وسم لتضمين مقطع فيديو؟",o:["<media>","<video>","<movie>","<embed>"],a:1},
+{q:"كيف ننشئ رابطاً إلى موقع آخر؟",o:["<link src='...'>","<a href='http://example.com'>click here</a>","<url>http://example.com</url>","<web>http://example.com</web>"],a:1},
+{q:"أي وسم لإنشاء زر؟",o:["<button>","<click>","<input type='press'>","<press>"],a:0},
+{q:"الكود <link rel='stylesheet' href='style.css'> معناه؟",o:["كتابة تنسيقات داخلية","ربط ملف تنسيق CSS خارجي داخل <head>","ربط ملف CSS داخل <body>","إنشاء رابط تشعبي"],a:1},
+{q:"الكود p{font-style:italic...} سيتم تطبيقه على؟",o:["جميع خطوط الصفحة","جميع العناوين","جميع الفقرات داخل <p>","محتوى الصفحة كله"],a:2},
+{q:"لتغيير لون النص داخل <p> للأزرق بـ Inline؟",o:["<p color='blue'>","<p style='text-color: blue'>","<p style='color: blue'>","<p font-color='blue'>"],a:2},
+{q:"الغرض من CSS في تطوير الويب؟",o:["التصميم والمظهر والتحكم في المظهر","إدارة التفاعل","تحديث الويب","تصميم صفحة فقط"],a:0},
+{q:"كيف نحدد لون النص في CSS؟",o:["text-color: red;","color: red;","font-color: red;","text-style: red;"],a:1},
+{q:"الوظيفة الرئيسية لخاصية margin؟",o:["تحديد المساحة الخارجية حول العنصر","تحديد المساحة الداخلية","تحديد حجم الخط","تحديد لون الخلفية"],a:0},
+{q:"كيف نغير حجم الخط في CSS؟",o:["text-size: 16px;","font-size: 16px;","size: 16px;","text-style: 16px;"],a:1},
+{q:"الفرق بين padding و margin؟",o:["padding للمساحة الداخلية و margin للخارجية","padding للأل
